@@ -54,7 +54,7 @@ cd：持续交付（将通过测试的代码自动化部署到环境）
 
 batch批次（存储着多个样本的一个单位，样本中又会有不同的数值即特征）
 
-## 构建第一个神经网络
+## 构建第一个神经网络 int[1-3]
 
 sequential是一个容器 按顺序将数据传递到各层
 
@@ -74,6 +74,43 @@ optimizer = optim.SGD(model.parameters(,lr=0.01))#优化器SGD 随机梯度下�
 
 一个完整的training_loop
 ```python
-
+#完整的trainingloop
+for epoch in range(500):
+    optimizer.zero_grad()
+    #清除上次训练的参数
+    outputs = model(inputs)
+    #将输入通过model得出输出，预测结果
+    loss = loss_function(outputs, times)
+    #将预测结果与真实值对比，计算损失
+    loss.backward()  #反向传播
+    #计算如何调整权重和偏置以减小误差
+    optimizer.step()
+    #执行所有的参数调整，利用优化器
 ```
+
+---
+
+## 引入非线性model，即曲线model  int[4]：
+1. 纯线性变换  构建hidden layer隐藏层（最简化：不同权重偏置的两个神经元由同一输入，将输出结果传递给下一个输出神经元，将两个输出合并得出预测值）
+2. 非线性激活函数 （对每个神经元逐个应用激活函数）
+![alt text](image.png)
+```python
+# nn.ReLu  来拟合曲线
+model = nn.Sequential(nn.Linear(1,1),nn.Relu())
+```
+将负数（negative values）都变为0，正数（positive values）则不变
+
+```python
+nn.Sigmoid
+```
+将输出压缩到0-1之间
+
+```python
+nn.Tanh
+```
+将数值映射到-1-1之间
+
+**projecet_1**
+***根据学习时长预测完成情况***
+
 
